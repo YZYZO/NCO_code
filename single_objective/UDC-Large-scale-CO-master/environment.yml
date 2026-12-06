@@ -1,0 +1,20 @@
+# UDC 论文复现环境；CUDA 11.6 构建可由较新的 NVIDIA 驱动向后兼容。
+name: udc
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.9
+  - pip=22.1.2
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu116
+      - torch==1.12.1+cu116
+      - torch-geometric==2.4.0
+      - numpy==1.22.4
+      - networkx==2.6.3
+      - matplotlib==3.7.5
+      - pandas==1.5.3
+      - seaborn==0.12.2
+      - pytz
+      - tqdm

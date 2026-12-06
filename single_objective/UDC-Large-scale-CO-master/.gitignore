@@ -1,0 +1,10 @@
+# 官方模型、测试集与下载工具体积较大，仅保留在本机。
+artifacts/
+
+# 每次复现实验生成独立日志目录。
+results/
+result/
+
+# Python 运行缓存。
+__pycache__/
+*.py[cod]

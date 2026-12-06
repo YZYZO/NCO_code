@@ -75,6 +75,7 @@ class TSPTester:
         self.time_estimator = TimeEstimator()
 
     def run(self):
+        """加载测试集并执行 UDC 迭代优化，输入由初始化参数提供，输出最终平均路径长度。"""
         self.time_estimator.reset()
         self.model_t.eval()
         self.model_p.eval()
@@ -83,8 +84,10 @@ class TSPTester:
         solution_list = self._load_init_sol(self.node_coords)
         solution = torch.stack(solution_list, dim=0)
         test_num_episode = self.tester_params['test_episodes']
+        # 默认保持论文源码的 251 轮迭代，同时允许小显存设备先运行少量轮次验证流程。
+        max_iterations = self.tester_params.get('max_iterations', 251)
         k = 0
-        while k < 251:
+        while k < max_iterations:
             k += 1
             episode = 0
             score_AM = AverageMeter()
@@ -107,6 +110,7 @@ class TSPTester:
         self.logger.info(" *** Test Done *** ")
         self.logger.info(" NO-AUG SCORE: {:.4f} ".format(score_AM.avg))
         self.logger.info(" AUGMENTATION SCORE: {:.4f} ".format(aug_score_AM.avg))
+        return {"score": score_AM.avg, "aug_score": aug_score_AM.avg}
 
     def coordinate_transformation(self, x):
         input = x.clone()
